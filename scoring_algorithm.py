@@ -1,6 +1,8 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 import math
+import os
+import sys
 
 def round_half(num):
     """Round to nearest 0.5."""
@@ -11,6 +13,11 @@ def format_num(num):
     if num == int(num):
         return str(int(num))
     return f"{num:.1f}"
+
+def resource_path(filename):
+    """Find a bundled asset or a file beside this script."""
+    base_path = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_path, filename)
 
 def parse_half_step(text, minimum, maximum):
     """Parse a finite number in range and round it to the nearest 0.5."""
@@ -32,8 +39,7 @@ class RatingApp:
         self.root.title("Weighted Rating Calculator")
         self.root.geometry("460x680")
         self.root.minsize(460, 680)
-        self.blank_icon = tk.PhotoImage(width=1, height=1)
-        self.root.iconphoto(True, self.blank_icon)
+        self.root.iconbitmap(resource_path("app_icon.ico"))
         self.style = ttk.Style(root)
         self.style.configure("TButton", padding=(10, 6))
         self.style.configure("Invalid.TSpinbox", fieldbackground="#ffe6e6")
